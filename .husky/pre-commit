@@ -7,10 +7,11 @@ local_branch_name="$(git rev-parse --abbrev-ref HEAD)"
 # Permite: feat/nombre, fix/nombre, chore/nombre, docs/nombre (y números para issues)
 valid_branch_regex="^(feat|fix|chore|docs)\/[a-z0-9\-]+$"
 
-# Excluir ramas principales de la regla
-if [ "$local_branch_name" = "main" ] || [ "$local_branch_name" = "develop" ]; then
+# Excluir ramas principales y de integración de la regla
+if [ "$local_branch_name" = "main" ] || [ "$local_branch_name" = "develop" ] || [ "$local_branch_name" = "features" ] || [ "$local_branch_name" = "fixes" ] || [ "$local_branch_name" = "chores" ] || [ "$local_branch_name" = "docs" ]; then
     exit 0
 fi
+
 
 # Validar si el nombre cumple con el estándar
 if [[ ! $local_branch_name =~ $valid_branch_regex ]]; then
