@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+
+# Obtener el nombre de la rama actual
+local_branch_name="$(git rev-parse --abbrev-ref HEAD)"
+
+# Definir la expresión regular para ramas válidas
+# Permite: feat/nombre, fix/nombre, chore/nombre, docs/nombre (y números para issues)
+valid_branch_regex="^(feat|fix|chore|docs)\/[a-z0-9\-]+$"
+
+# Excluir ramas principales de la regla
+if [ "$local_branch_name" = "main" ] || [ "$local_branch_name" = "develop" ]; then
+    exit 0
+fi
+
+# Validar si el nombre cumple con el estándar
+if [[ ! $local_branch_name =~ $valid_branch_regex ]]; then
+    echo "🛑 ERROR: El nombre de tu rama '$local_branch_name' es incorrecto."
+    echo "💡 Debe seguir el formato: tipo/nombre-en-minusculas-con-guiones"
+    echo "✅ Ejemplos válidos:"
+    echo "   - feat/landing-page-ui"
+    echo "   - fix/boton-cobro"
+    echo "   - chore/setup-husky"
+    echo "   - docs/readme-actualizado"
+    exit 1
+fi
